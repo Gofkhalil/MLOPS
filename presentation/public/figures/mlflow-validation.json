@@ -1,0 +1,293 @@
+{
+  "source": "sqlite:///D:/projects/MLOPS/mlflow.db",
+  "validation_period": "2024-2025",
+  "experiments": {
+    "FundFlow-Regression": [
+      {
+        "run_id": "111797f26e0243b58c1c380227dcffab",
+        "run_name": "flaml_budget_15s",
+        "metrics": {
+          "validation_mae_ratio_pct_points": 2.503406858366844,
+          "fit_wall_seconds": 2.565825599999698,
+          "inference_p50_ms": 0.1617500001884764,
+          "model_size_bytes": 126076.0
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "flaml_budget_15s",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "regression",
+          "quality_gate_passed": "True",
+          "selected_on_validation": "true"
+        },
+        "start_time": 1796506340970
+      },
+      {
+        "run_id": "b7ea4cf2333642e8ba62487d5212ad84",
+        "run_name": "hist_gradient_boosting",
+        "metrics": {
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "mae": 2.579343588613104,
+          "rmse": 4.844927174478117,
+          "r2": -0.18452238427363854,
+          "fit_seconds": 0.2104674000001978,
+          "inference_p50_ms": 3.0116500001895474,
+          "model_size_bytes": 420642.0,
+          "latency_inference_ms": 3.957273999985773
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "hist_gradient_boosting",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "regression",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506315045
+      },
+      {
+        "run_id": "6c7fd18407294c0791f060e4c4c2d7e9",
+        "run_name": "random_forest",
+        "metrics": {
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "mae": 2.976713341133273,
+          "rmse": 5.714135271241093,
+          "r2": -0.6476683513595909,
+          "fit_seconds": 0.7504231000002619,
+          "inference_p50_ms": 31.793950000064797,
+          "model_size_bytes": 21240739.0,
+          "latency_inference_ms": 53.85967999998684
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "random_forest",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "regression",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506306969
+      },
+      {
+        "run_id": "1ba47160be5442a7ae270c6ef4fd33a6",
+        "run_name": "ridge",
+        "metrics": {
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "mae": 2.7324979051712015,
+          "rmse": 4.4322892482262075,
+          "r2": 0.008654695046355076,
+          "fit_seconds": 0.04883979999976873,
+          "inference_p50_ms": 1.5260000000125729,
+          "model_size_bytes": 6898.0,
+          "latency_inference_ms": 1.9533480000245618
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "ridge",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "regression",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506301245
+      },
+      {
+        "run_id": "7dbe9efb9ede44d4bee06ce462b15fa8",
+        "run_name": "autolog-first-estimator",
+        "metrics": {
+          "training_mean_squared_error": 69.12110927048563,
+          "training_mean_absolute_error": 1.6513784825896127,
+          "training_r2_score": 0.529456887050335,
+          "training_root_mean_squared_error": 8.31391058831436,
+          "training_score": 0.529456887050335
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "autolog-first-estimator",
+          "estimator_name": "Pipeline",
+          "estimator_class": "sklearn.pipeline.Pipeline"
+        },
+        "start_time": 1796506300670
+      },
+      {
+        "run_id": "e79d7a6f053b483e82300d175f6d94c9",
+        "run_name": "FLAML-30s",
+        "metrics": {
+          "validation_mae_ratio_pct_points": 2.7576463943668177,
+          "fit_wall_seconds": 3.125330500000018,
+          "inference_p50_ms": 13.00970000011148,
+          "model_size_bytes": 118919.0
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "D:\\projects\\MLOPS\\fundflow\\ml\\automl.py",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "FLAML-30s"
+        },
+        "start_time": 1796502035731
+      },
+      {
+        "run_id": "be4bf08968b24c01a58f695ccf8de395",
+        "run_name": "FLAML-15s",
+        "metrics": {
+          "validation_mae_ratio_pct_points": 2.503406858366844,
+          "fit_wall_seconds": 2.565825599999698,
+          "inference_p50_ms": 0.1617500001884764,
+          "model_size_bytes": 126076.0
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "D:\\projects\\MLOPS\\fundflow\\ml\\automl.py",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "FLAML-15s"
+        },
+        "start_time": 1796502035679
+      },
+      {
+        "run_id": "008ff0a886f74eb094bff9e168682f37",
+        "run_name": "FLAML-5s",
+        "metrics": {
+          "validation_mae_ratio_pct_points": 2.7576463943668177,
+          "fit_wall_seconds": 2.8936784999996235,
+          "inference_p50_ms": 13.495150000380818,
+          "model_size_bytes": 119479.0
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "D:\\projects\\MLOPS\\fundflow\\ml\\automl.py",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "FLAML-5s"
+        },
+        "start_time": 1796502035595
+      }
+    ],
+    "FundFlow-Classification": [
+      {
+        "run_id": "aa124998da0c4e8db3b3153f56497406",
+        "run_name": "random_forest_classifier",
+        "metrics": {
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "f1": 0.5607476635514018,
+          "precision": 0.5607476635514018,
+          "recall": 0.5607476635514018,
+          "roc_auc": 0.6941689123330086,
+          "always_positive_f1": 0.5676392572944297,
+          "fit_seconds": 0.26403149999896414,
+          "inference_p50_ms": 31.8415499987168,
+          "model_size_bytes": 12967403.0,
+          "latency_inference_ms": 53.60432800000126
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "random_forest_classifier",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "classification",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506324538
+      },
+      {
+        "run_id": "4162b822b18c45fda68bff6fbcffd7f3",
+        "run_name": "logistic",
+        "metrics": {
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "f1": 0.5219512195121951,
+          "precision": 0.5459183673469388,
+          "recall": 0.5,
+          "roc_auc": 0.6719511495900465,
+          "always_positive_f1": 0.5676392572944297,
+          "fit_seconds": 0.027832100000523496,
+          "inference_p50_ms": 1.6342500002792804,
+          "model_size_bytes": 7226.0,
+          "latency_inference_ms": 2.1718939999846043
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "logistic",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "classification",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506319811
+      }
+    ],
+    "FundFlow-Risk": [
+      {
+        "run_id": "c033c90f1d5c4d9e92700bdb94d0d468",
+        "run_name": "random_forest_risk",
+        "metrics": {
+          "quantile": 0.1,
+          "train_rows": 2130.0,
+          "validation_rows": 540.0,
+          "f1": 0.21052631578947367,
+          "always_positive_f1": 0.15384615384615385,
+          "precision": 0.5,
+          "recall": 0.13333333333333333,
+          "fit_seconds": 0.26323390000106883,
+          "inference_p50_ms": 31.25015000023268,
+          "model_size_bytes": 7203563.0,
+          "latency_inference_ms": 54.17356599999039
+        },
+        "tags": {
+          "mlflow.user": "khalil",
+          "mlflow.source.name": "-c",
+          "mlflow.source.type": "LOCAL",
+          "mlflow.runName": "random_forest_risk",
+          "git_commit": "uncommitted",
+          "data_version": "41c58e72a8ef1013eb85ccbac7b2c1672b403da3a28844033bc87a437e5d77ba",
+          "task": "exceptional_outflow",
+          "features": "fund_count;net_assets_mad;market_share_pct;asset_weekly_pct;asset_monthly_pct;asset_annual_pct;performance_index;performance_weekly_pct;performance_monthly_pct;performance_annual_pct;source_year;gross_flow_mad;subscription_ratio_pct;redemption_ratio_pct;net_flow_ratio_pct;assets_per_fund_mad;net_flow_ratio_lag_1;net_flow_ratio_lag_2;net_flow_ratio_lag_3;net_flow_ratio_lag_4;net_flow_mean_4;net_flow_std_4;net_flow_mean_12;net_flow_std_12;outflow_frequency_12;history_rows;month;week_of_year;missing_source_count",
+          "train_period": "2016–2023",
+          "validation_period": "2024–2025",
+          "test_period": "2026",
+          "quality_gate_passed": "True"
+        },
+        "start_time": 1796506332834
+      }
+    ]
+  },
+  "figure": "presentation\\public\\figures\\mlflow-validation.png",
+  "figure_sha256": "aac7b194970f6bebee7cae914d89365e97a51538a13751b5bc7fbf9e3d1a483c"
+}

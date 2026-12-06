@@ -1,0 +1,1 @@
+{"name":"fundflow-presentation","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1","build":"vite build"},"dependencies":{"gsap":"^3.13.0","three":"^0.180.0","vite":"^7.2.0"},"devDependencies":{}}
