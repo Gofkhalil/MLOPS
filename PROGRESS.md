@@ -84,3 +84,11 @@ Fichiers principaux de la refonte et des preuves : `web/dashboard/{views,urls,te
 - Services : Prefect `wise-cuttlefish` revérifié Completed. Kubernetes kind : 2/2 réplicas du déploiement existant. `dvc dag --dot` et `dvc status` exécutés. Le statut signale des écarts de sorties depuis la réexécution du workflow. L’image FastAPI finale a été reconstruite et démarrée. Inférence et SHAP, puis What-If et LIME, réussis en Docker.
 - Nouvelle soutenance de 45 diapositives éditables avec 45 notes, rendus inspectés. PDF 16:9 avec texte sélectionnable, vérifié à 45 pages. Captures réelles dans `output/soutenance/captures/`. Lancement et scénario de secours dans `docs/LIVRAISON.md`.
 - Fichiers principaux : `fundflow/api/{main,lab}.py`, `web/dashboard/{laboratory,preview,models,urls,test_laboratory}.py`, migration Django et templates/CSS/JS, `mobile/app/{index,lab}.tsx`, `mobile/src/api.ts`, `scripts/{15_start_lab.ps1,serve_mobile_preview.py}`, `presentation/{soutenance_finale.mjs,export_selectable_pdf.py}`.
+
+## Preuves MLflow et soutenance HTML — 7 décembre 2026
+
+- Serveur MLflow 3.18.0 démarré sur la base existante. Dix-huit captures Chromium vérifiées dans docs/evidence/mlflow, avec dimensions et empreintes SHA-256 consignées dans CAPTURE_STATUS.md.
+- Présentation FundFlow_AI_Soutenance_V4_Compact_Premium.html enrichie sur les diapositives 35 à 38 et 65. Notes orales intégrées et livrées en Markdown.
+- Vérification Chromium des onglets, du zoom, des annotations, des définitions, des notes et de la simulation de rollback. L’espacement au pied de la comparaison a été contrôlé après ajustement.
+- Aperçu Expo Web relancé sur le Wi-Fi du PC à http://192.168.0.111:8086/. Page, bundle et données du marché vérifiés depuis le PC. Django démarré et migrations à jour pour le code mobile.
+- Aperçu mobile local sur PC lancé sur http://127.0.0.1:8084/ avec accès aux données du marché.
