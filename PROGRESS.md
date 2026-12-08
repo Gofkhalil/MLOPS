@@ -92,3 +92,39 @@ Fichiers principaux de la refonte et des preuves : `web/dashboard/{views,urls,te
 - Vérification Chromium des onglets, du zoom, des annotations, des définitions, des notes et de la simulation de rollback. L’espacement au pied de la comparaison a été contrôlé après ajustement.
 - Aperçu Expo Web relancé sur le Wi-Fi du PC à http://192.168.0.111:8086/. Page, bundle et données du marché vérifiés depuis le PC. Django démarré et migrations à jour pour le code mobile.
 - Aperçu mobile local sur PC lancé sur http://127.0.0.1:8084/ avec accès aux données du marché.
+
+## Lanceurs locaux FundFlow — 7 décembre 2026
+
+- Ajout de scripts/start_fundflow.ps1 et des lanceurs individuels pour l’aperçu mobile PC et Orange. La liste des commandes figure dans docs/LIVRAISON.md. Les lanceurs Prefect, MLflow et Vite reprennent les configurations existantes.
+- Vérifications : le lanceur mobile réutilise l’export et sert les données AMMC via FastAPI (six catégories). Prefect démarré avec /api/health à true, Vite avec HTTP 200, MLflow actif avec /health à OK. Compose demande zéro migration en attente. Orange Canvas accepte les arguments documentés depuis son environnement local. L’ouverture graphique d’Orange reste à vérifier.
+
+## Répétition avant soutenance — 7 décembre 2026
+
+- 7 tests Python et 6 tests Django passés sur une base de test isolée. Inférence FastAPI Actions du 20 novembre 2026 réussie avec le modèle existant, cible du 27 novembre. Aucun entraînement, workflow DVC ou changement des alias.
+- Mobile et données AMMC, Vite et santé Prefect répondent HTTP 200. Kubernetes FundFlow indique 2/2 réplicas prêts. Les empreintes des 18 captures de soutenance correspondent.
+- Le port 5001 servait un registre vide. Le lanceur détecte désormais le registre FundFlow et utilise le port 5002 si le premier est occupé. Les trois alias candidate v7 ont été revérifiés depuis la base existante.
+
+## Documentation technique de soutenance — 7 décembre 2026
+
+- PDF A4 de 27 pages dans output/pdf. Sommaire, signets, extraction du texte et rendu de chaque page vérifiés.
+- Audit en lecture seule du code, des rapports, du registre SQLite et des graphes Orange. Les divergences entre captures, rapports et exemples de présentation sont documentées. Aucun entraînement ni recalcul des résultats.
+
+## Veille AMMC Prefect — 8 décembre 2026
+
+- Calendrier actif toutes les six heures, une exécution concurrente maximum. Le run Prefect verification-catalogue-ammc est Completed : 99 ressources Excel découvertes, 98 inchangées, une téléchargée, aucune erreur. Préparation isolée validée : 3 324 observations, dernière publication le 27 novembre 2026, zéro erreur de parsing.
+- Les 7 tests existants passent. Contrôle isolé du parcours inchangé, du changement et de l’idempotence. La veille écrit dans data/publication_watch uniquement et ne lance pas d’entraînement.
+
+## Réentraînement après publication — 8 décembre 2026
+
+- Le flow Prefect `inventive-curassow` (e5931e4f-2126-42c0-8fdc-d0582769c958) a repris le lot préparé du 27 novembre. Comparaison sur six observations du 20 novembre à cible J+7, avec 2 670 lignes pour ajuster les candidats avant mesure et 2 676 pour leur ajustement final. Les couples du test historique sont exclus.
+- MAE de régression sur ce lot, en points de pourcentage : référence 2,7404, candidat avant ajustement final 2,6106, persistance 1,4443. Six sorties nettes, aucun événement exceptionnel. Décision `insufficient_evidence`. Les modèles servis restent ceux de la soutenance.
+- Le serveur MLflow local, port 5002, confirme le run FINISHED `0f4f22e5f6b6434fa490a3bb011a7dd0` dans l'expérience FundFlow-Veille-AMMC (4) et liste les trois fichiers joblib. Le déploiement de veille a été redémarré. Son run `verification-calendrier-candidats` (392dc976-534a-48fa-bb55-e1e91f0a89ab) a terminé avec `already_processed` et le même identifiant MLflow. Intervalle actif de six heures.
+- Suite Python : 10 tests réussis. Les tests ajoutés couvrent la séparation temporelle avant réentraînement, l'éligibilité des nouvelles dates pour le candidat précédent et l'absence d'AUC calculable sur une classe unique.
+
+- Schéma global de soutenance vérifié visuellement et PNG validé dans docs/Architecture_globale_FundFlow_AI.png.
+
+## Contrôle de non-régression après la veille et le schéma — 8 décembre 2026
+
+- Sans entraînement. Suite Python 10/10, Django 6/6 sur base SQLite de test. Les rapports de test et de sélection ainsi que le HTML de soutenance concordent avec HEAD. Les 18 captures MLflow correspondent aux empreintes du manifeste.
+- FastAPI a servi la prédiction Actions du 20 novembre (+183 476 937,53 MAD, score de sortie 0,824136). Empreinte des trois modèles chargés identique aux fichiers locaux. Les trois alias candidate restent en v7, le run de veille est FINISHED dans son expérience distincte et le déploiement Prefect est READY.
+- Django était arrêté après un échec de résolution de postgres. Service Web relancé avec la base saine. Les routes dashboard et lab renvoient vers la connexion. Aperçu mobile PC remis en route, accueil HTTP 200 et données du marché pour six catégories. Le test de disponibilité porte sur le PC.

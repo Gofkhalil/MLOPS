@@ -11,6 +11,7 @@ data/interim/**
 data/processed/**
 data/splits/**
 data/quarantine/**
+data/publication_watch/
 fundflow_ai.egg-info/
 mlruns/
 mlartifacts/

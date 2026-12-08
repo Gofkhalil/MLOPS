@@ -17,7 +17,7 @@ API = "https://data.gov.ma/data/api/3/action"
 YEARS = range(2016, datetime.now().year + 1)
 
 
-def discover(session: requests.Session | None = None, years=YEARS) -> list[dict[str, Any]]:
+def discover(session: requests.Session | None = None, years=YEARS, *, strict: bool = False) -> list[dict[str, Any]]:
     """Découvre uniquement les ressources OPCVM Excel des paquets annuels CKAN."""
     client = session or requests.Session()
     found: list[dict[str, Any]] = []
@@ -28,6 +28,8 @@ def discover(session: requests.Session | None = None, years=YEARS) -> list[dict[
             response.raise_for_status()
             payload = response.json()
             if not payload.get("success"):
+                if strict:
+                    raise ValueError(f"Paquet CKAN indisponible: {package_id}")
                 LOG.warning("CKAN n'a pas trouvé %s", package_id)
                 continue
             package = payload["result"]
@@ -46,6 +48,8 @@ def discover(session: requests.Session | None = None, years=YEARS) -> list[dict[
                               "metadata_modified": package.get("metadata_modified"),
                               "license_id": package.get("license_id"), "license_title": package.get("license_title")})
         except (requests.RequestException, ValueError, KeyError) as exc:
+            if strict:
+                raise
             LOG.exception("Échec discovery %s: %s", package_id, exc)
     return found
 
@@ -55,7 +59,7 @@ def _safe_filename(name: str) -> str:
     return name or "publication.xlsx"
 
 
-def collect(root: Path, session: requests.Session | None = None, years=YEARS, delay_s: float = 0.05) -> dict[str, Any]:
+def collect(root: Path, session: requests.Session | None = None, years=YEARS, delay_s: float = 0.05, *, catalog=None) -> dict[str, Any]:
     """Télécharge de façon reprenable et immuable; les corrections obtiennent un nouveau hash."""
     root = Path(root)
     raw = root / "data" / "raw"
@@ -63,7 +67,8 @@ def collect(root: Path, session: requests.Session | None = None, years=YEARS, de
     raw.mkdir(parents=True, exist_ok=True)
     reference.mkdir(parents=True, exist_ok=True)
     client = session or requests.Session()
-    catalog = discover(client, years)
+    if catalog is None:
+        catalog = discover(client, years)
     manifest_path = reference / "download_manifest.json"
     previous = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"resources": []}
     prior_by_id = {str(x.get("resource_id")): x for x in previous.get("resources", [])}
@@ -73,8 +78,9 @@ def collect(root: Path, session: requests.Session | None = None, years=YEARS, de
         try:
             cached_path = root / old["path"] if old.get("path") else None
             if (old.get("last_modified") and old.get("last_modified") == resource.get("last_modified")
+                    and old.get("url") == resource.get("url")
                     and cached_path is not None and cached_path.exists()):
-                report["resources"].append({**resource, **old, "status": "unchanged"})
+                report["resources"].append({**old, **resource, "status": "unchanged"})
                 report["unchanged"] += 1
                 continue
             response = client.get(resource["url"], timeout=(15, 90), stream=True)
@@ -88,7 +94,7 @@ def collect(root: Path, session: requests.Session | None = None, years=YEARS, de
             body = b"".join(chunks)
             sha = digest.hexdigest()
             if old.get("sha256") == sha and old.get("path") and (root / old["path"]).exists():
-                record = {**resource, **old, "status": "unchanged"}
+                record = {**old, **resource, "status": "unchanged"}
                 report["unchanged"] += 1
             else:
                 filename = f"{resource['year']}_{resource['resource_id']}_{sha[:12]}_{_safe_filename(resource['name'])}"

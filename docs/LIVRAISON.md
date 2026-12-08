@@ -5,7 +5,7 @@
 - [Marché](http://localhost:8001/dashboard/) et [Prediction Lab](http://localhost:8001/lab/) depuis le PC.
 - [Supervision](http://localhost:8001/admin/ops/) avec le compte administrateur.
 - [Historique](http://localhost:8001/lab/history/) pour consulter, comparer, rejouer et exporter les tests du compte connecté.
-- [Mobile Expo Web](http://192.168.0.42:8086/) depuis un téléphone sur le même Wi-Fi. Générer un code sur [Connecter le mobile](http://localhost:8001/lab/mobile/) depuis le PC, puis saisir ses six chiffres dans **Tester** et lancer la prédiction. Le code expire après 5 minutes et ne sert qu’une fois. La session mobile dure ensuite 30 minutes.
+- [Interface mobile sur PC](http://127.0.0.1:8084/) après lancement du service `mobile`. Générer un code sur [Connecter le mobile](http://localhost:8001/lab/mobile/), puis saisir ses six chiffres dans **Tester** et lancer la prédiction. Le code expire après 5 minutes et ne sert qu’une fois. La session mobile dure ensuite 30 minutes.
 
 ## Rejouer devant le jury
 
@@ -19,7 +19,19 @@ Scénario de secours si un service répond mal : afficher le PDF et les captures
 
 ## Relancer
 
-Depuis `D:\projects\MLOPS`, démarrer Docker Desktop puis lancer `.\scripts\15_start_lab.ps1 -LanIp 192.168.0.42`. Si l’adresse Wi-Fi change, remplacer l’IP par celle du PC. Compose lance FastAPI, Django et PostgreSQL et le script prépare Expo Web. Sur une nouvelle machine ou après modification de l’API, ajouter `-Build` pour construire l’image. Les modèles et les publications ne sont pas recalculés au lancement.
+Depuis `D:\projects\MLOPS`, exécuter `.\scripts\start_fundflow.ps1` pour afficher la liste. Lancer chaque serveur dans sa propre fenêtre PowerShell et la laisser ouverte. Docker Desktop doit être démarré pour `docker` et `mobile`.
+
+| Commande PowerShell | Interface |
+| --- | --- |
+| `.\scripts\start_fundflow.ps1 mobile` | [Interface mobile sur PC](http://127.0.0.1:8084/) |
+| `.\scripts\start_fundflow.ps1 prefect` | [Prefect](http://127.0.0.1:4200/) |
+| `.\scripts\start_fundflow.ps1 mlflow` | [MLflow](http://127.0.0.1:5001/) |
+| `.\scripts\start_fundflow.ps1 orange` | Orange Data Mining sur Windows |
+| `.\scripts\start_fundflow.ps1 soutenance` | Soutenance HTML V4 dans le navigateur |
+| `.\scripts\start_fundflow.ps1 vite` | [Présentation Vite](http://127.0.0.1:5173/) |
+| `.\scripts\start_fundflow.ps1 docker` | [Django](http://127.0.0.1:8001/dashboard/), [FastAPI](http://127.0.0.1:8000/docs) et PostgreSQL |
+
+Le lanceur mobile réutilise l’export existant. Après une modification de l’interface, exécuter `.\scripts\16_start_mobile_pc.ps1 -BuildExport` pour le reconstruire. Pour ouvrir un fichier Orange directement, exécuter `.\scripts\17_start_orange.ps1 -Workflow orange/workflows/02_regression.ows`. Le lanceur Prefect démarre le serveur seul. Le lanceur MLflow réutilise le serveur actif ou la base `mlflow.db` existante.
 
 ## Vérifications et portée
 

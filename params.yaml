@@ -22,3 +22,6 @@ model:
 quality:
   min_rows: 1
   require_positive_assets: true
+publication_watch:
+  validation_publications: 8
+  min_validation_publications: 4
